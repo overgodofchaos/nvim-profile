@@ -21,6 +21,6 @@ require("lazy").setup({
     -- Every lua/plugins/*.lua file is a plugin spec, merged automatically
     { import = "plugins" },
   },
-  checker = { enabled = true, notify = true }, -- quietly check for updates
+  checker = { enabled = true, notify = false }, -- quietly check for updates
   change_detection = { notify = false }, -- no popup on every config edit
 })
