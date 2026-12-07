@@ -14,3 +14,6 @@ vim.keymap.set("i", "<S-Tab>", "<C-d>", { noremap = true, silent = true })
 vim.keymap.set("n", "<leader>ll", "<cmd>Lazy<CR>", { desc = "Plugin manager UI" })
 vim.keymap.set("n", "<leader>lu", "<cmd>Lazy update<CR>", { desc = "Update all plugins" })
 vim.keymap.set("n", "<leader>ls", "<cmd>Lazy sync<CR>", { desc = "Sync: install/update/clean" })
+
+vim.keymap.set("i", "<C-BS>", "<C-w>", { desc = "Delete word backwards" })
+vim.keymap.set("i", "<C-Del>", "<C-dw>", { desc = "Delete word forward" })

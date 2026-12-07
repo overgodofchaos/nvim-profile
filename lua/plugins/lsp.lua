@@ -82,7 +82,7 @@ return {
     dependencies = { "mason-org/mason.nvim", "neovim/nvim-lspconfig" },
     opts = {
       -- LSP config names; mason-lspconfig maps them to package names
-      ensure_installed = { "lua_ls", "pyright", "ruff" },
+      ensure_installed = { "lua_ls", "pyright", "ruff", "docker_language_server" },
       -- automatic_enable = true is the default: installed servers get
       -- vim.lsp.enable() automatically, no manual enable calls needed
     },
