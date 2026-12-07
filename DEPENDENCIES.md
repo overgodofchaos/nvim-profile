@@ -48,10 +48,10 @@ sudo install -m 755 ripgrep-16.0.0-x86_64-unknown-linux-musl/rg /usr/local/bin/r
 bin
 ```shell
 curl -fLSo node.tar.xz https://nodejs.org/dist/v26.14.0/node-v26.14.0-linux-x64.tar.xz
-mkdir /opt/nodebin
-tar -C /opt/nodebin --strip-components=1 -xJf node.tar.xz
-sudo ln -s /opt/nodebin/bin/node
-sudo ln -s /opt/nodebin/bin/npm
+sudo mkdir /opt/nodebin
+sudo tar -C /opt/nodebin --strip-components=1 -xJf node.tar.xz
+sudo ln -s /opt/nodebin/bin/node /usr/local/bin/node
+sudo ln -s /opt/nodebin/bin/npm /usr/local/bin/npm
 ```
 
 fnm
