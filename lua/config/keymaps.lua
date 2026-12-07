@@ -16,4 +16,4 @@ vim.keymap.set("n", "<leader>lu", "<cmd>Lazy update<CR>", { desc = "Update all p
 vim.keymap.set("n", "<leader>ls", "<cmd>Lazy sync<CR>", { desc = "Sync: install/update/clean" })
 
 vim.keymap.set("i", "<C-BS>", "<C-w>", { desc = "Delete word backwards" })
-vim.keymap.set("i", "<C-Del>", "<C-dw>", { desc = "Delete word forward" })
+vim.keymap.set("i", "<C-Del>", "<C-o>dw", { desc = "Delete word forward" })
