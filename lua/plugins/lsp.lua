@@ -76,6 +76,10 @@ return {
                 end,
             })
 
+            vim.lsp.config("yamlls", {
+                filetypes = { "yaml", "yaml.gitlab", "yaml.helm-values" },
+            })
+
             vim.filetype.add({
                 extension = {
                     j2 = "jinja",
