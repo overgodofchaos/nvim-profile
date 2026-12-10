@@ -4,7 +4,7 @@ git curl wget tar gzip unzip ca-certificates build-essential jq
 # nvim
 deb
 ```
-wget https://github.com/neovim/neovim-releases/releases/download/v0.12.7/nvim-linux-x86_64.deb
+wget https://github.com/neovim/neovim-releases/releases/download/v0.13.0/nvim-linux-x86_64.deb
 sudo apt install ./nvim-linux-x86_64.deb
 ```
 
