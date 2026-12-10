@@ -10,7 +10,7 @@ sudo apt install ./nvim-linux-x86_64.deb
 
 binary
 ```
-wget https://github.com/neovim/neovim-releases/releases/download/v0.12.7/nvim-linux-x86_64.tar.gz
+wget https://github.com/neovim/neovim-releases/releases/download/v0.13.0/nvim-linux-x86_64.tar.gz
 sudo tar -xzf nvim-linux-x86_64.tar.gz -C /opt
 sudo ln -s /opt/nvim-linux-x86_64/bin/nvim /usr/local/bin/nvim
 ```
