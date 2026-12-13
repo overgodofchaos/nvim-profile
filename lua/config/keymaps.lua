@@ -17,3 +17,8 @@ vim.keymap.set("n", "<leader>ls", "<cmd>Lazy sync<CR>", { desc = "Sync: install/
 
 vim.keymap.set("i", "<C-BS>", "<C-w>", { desc = "Delete word backwards" })
 vim.keymap.set("i", "<C-Del>", "<C-o>dw", { desc = "Delete word forward" })
+
+-- Buffers
+vim.keymap.set("n", "<S-l>", ":BufferLineCycleNext<CR>", { silent = true })
+vim.keymap.set("n", "<S-h>", ":BufferLineCyclePrev<CR>", { silent = true })
+vim.keymap.set("n", "<leader>x", ":bdelete<CR>", { silent = true })
