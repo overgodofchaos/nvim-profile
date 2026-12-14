@@ -89,8 +89,3 @@ fnm install --use 26
 ### nerd fonts (on host)
 https://github.com/ryanoasis/nerd-fonts/releases/download/v3.5.1/JetBrainsMono.zip
 
-
-## Install (docker / zsh)
-
-
-
