@@ -21,8 +21,8 @@ RUN curl -fsSLo /tmp/ts.zip https://github.com/tree-sitter/tree-sitter/releases/
     && install -m 755 /tmp/ts/tree-sitter /usr/local/bin/tree-sitter \
     && rm -rf /tmp/ts*
 
-# Install Node.js (v22 LTS for LSPs like pyright)
-RUN curl -fsSLo /tmp/node.tar.xz https://nodejs.org/dist/v26.14.0/node-v26.14.0-linux-x64.tar.xz \
+# Install Node.js (for LSPs like pyright)
+RUN curl -fsSLo /tmp/node.tar.xz https://nodejs.org/dist/v26.15.0/node-v26.15.0-linux-x64.tar.xz \
     && mkdir -p /opt/nodebin \
     && tar -C /opt/nodebin --strip-components=1 -xJf /tmp/node.tar.xz \
     && ln -s /opt/nodebin/bin/node /usr/local/bin/node \
