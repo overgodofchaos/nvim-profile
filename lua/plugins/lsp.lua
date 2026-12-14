@@ -47,8 +47,57 @@ return {
                 end,
             })
 
-            vim.lsp.config("ruff", {})
-            vim.lsp.config("pyright", {})
+            -- Prefer binaries from the active venv (or project .venv) over mason's.
+            -- Fallback order: $VIRTUAL_ENV/bin -> <cwd>/.venv/bin -> PATH (mason).
+            -- Stored on _G so venv-selector's on_venv_select can reuse it.
+            local function venv_bin(name)
+                local venv = vim.env.VIRTUAL_ENV
+                if venv then
+                    local p = venv .. "/bin/" .. name
+                    if vim.fn.executable(p) == 1 then
+                        return p
+                    end
+                end
+                local p = vim.fn.getcwd() .. "/.venv/bin/" .. name
+                if vim.fn.executable(p) == 1 then
+                    return p
+                end
+                return name
+            end
+            _G.venv_bin = venv_bin
+
+            vim.lsp.config("ruff", {
+                cmd = { venv_bin("ruff"), "server" },
+            })
+            vim.lsp.config("pyright", {
+                cmd = { venv_bin("pyright-langserver"), "--stdio" },
+            })
+
+            -- Auto-activate project venv (.venv) on entering a directory.
+            -- Covers uv, plain venv, and poetry projects configured with
+            -- virtualenvs.in-project = true. Restarts ruff/pyright with the
+            -- new cmd so the project-local binaries take effect immediately.
+            local function auto_venv()
+                local venv = vim.fn.getcwd() .. "/.venv"
+                if vim.fn.isdirectory(venv) == 1 and vim.env.VIRTUAL_ENV ~= venv then
+                    vim.env.VIRTUAL_ENV = venv
+                    vim.env.PATH = venv .. "/bin:" .. vim.env.PATH
+                    vim.lsp.config("ruff", { cmd = { venv .. "/bin/ruff", "server" } })
+                    vim.lsp.config("pyright", { cmd = { venv .. "/bin/pyright-langserver", "--stdio" } })
+                    for _, c in ipairs(vim.lsp.get_clients()) do
+                        if c.name == "ruff" or c.name == "pyright" then
+                            c:stop(false)
+                        end
+                    end
+                    vim.schedule(function()
+                        vim.lsp.enable({ "ruff", "pyright" })
+                    end)
+                end
+            end
+
+            vim.api.nvim_create_autocmd({ "VimEnter", "DirChanged" }, {
+                callback = auto_venv,
+            })
 
             vim.lsp.config("yamlls", {
                 filetypes = { "yaml", "yaml.gitlab", "yaml.helm-values" },
@@ -84,6 +133,20 @@ return {
             options = {
                 notify_user_on_venv_activation = true,
             },
+            on_venv_select = function(_)
+                -- Recompute cmd with the new VIRTUAL_ENV and restart the servers
+                local bin = _G.venv_bin or function(n) return n end
+                vim.lsp.config("ruff", { cmd = { bin("ruff"), "server" } })
+                vim.lsp.config("pyright", { cmd = { bin("pyright-langserver"), "--stdio" } })
+                for _, c in ipairs(vim.lsp.get_clients()) do
+                    if c.name == "ruff" or c.name == "pyright" then
+                        c:stop(false)
+                    end
+                end
+                vim.schedule(function()
+                    vim.lsp.enable({ "ruff", "pyright" })
+                end)
+            end,
         },
     },
 
