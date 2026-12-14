@@ -1,6 +1,6 @@
 # nvim-profile
 
-## Install (native)
+## Install
 
 ### system
 apt
@@ -78,6 +78,7 @@ sudo mkdir /opt/nodebin
 sudo tar -C /opt/nodebin --strip-components=1 -xJf node.tar.xz
 sudo ln -s /opt/nodebin/bin/node /usr/local/bin/node
 sudo ln -s /opt/nodebin/bin/npm /usr/local/bin/npm
+sudo ln -s /opt/nodebin/bin/npx /usr/local/bin/npx
 ```
 
 fnm
