@@ -2,3 +2,4 @@ services:
   nvim:
     build: .
     image: ghcr.io/overgodofchaos/nvim-profile:latest
+

@@ -48,13 +48,13 @@ RUN mkdir -p $XDG_CONFIG_HOME $XDG_DATA_HOME $XDG_STATE_HOME $XDG_CACHE_HOME
 COPY . $XDG_CONFIG_HOME/nvim
 
 # Pre-install plugins via lazy.nvim (headless mode)
-RUN nvim --headless "+Lazy! sync" +qa
+RUN nvim --headless "+Lazy! sync" +qa \
+    nvim --headless "+TSUpdateSync" +qa
 
-# Allow git to work with the config directory regardless of the user UID
-RUN git config --system --add safe.directory '*'
-
-# Make the entire environment writable by any user (for arbitrary UID/GID)
-RUN chmod -R 777 /nvim-env
+# Clean up stale tree-sitter lock files, configure git, and set permissions
+RUN rm -rf /nvim-env/cache/tree-sitter/lock && \
+    git config --system --add safe.directory '*' && \
+    chmod -R 777 /nvim-env
 
 # Set default working directory
 WORKDIR /target
