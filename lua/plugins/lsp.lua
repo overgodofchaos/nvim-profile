@@ -47,34 +47,8 @@ return {
                 end,
             })
 
-            -- Prefer a project-local binary (.venv) over the global mason one
-            local function prefer_local(root, rel, fallback)
-                if root then
-                    local p = root .. "/" .. rel
-                    if vim.fn.executable(p) == 1 then
-                        return p
-                    end
-                end
-                return fallback
-            end
-
-            vim.lsp.config("ruff", {
-                cmd = function(dispatchers, config)
-                    local bin = prefer_local(config.root_dir, ".venv/bin/ruff", "ruff")
-                    return vim.lsp.rpc.start({ bin, "server" }, dispatchers)
-                end,
-            })
-
-            vim.lsp.config("pyright", {
-                cmd = function(dispatchers, config)
-                    local bin = prefer_local(
-                        config.root_dir,
-                        ".venv/bin/pyright-langserver",
-                        "pyright-langserver"
-                    )
-                    return vim.lsp.rpc.start({ bin, "--stdio" }, dispatchers)
-                end,
-            })
+            vim.lsp.config("ruff", {})
+            vim.lsp.config("pyright", {})
 
             vim.lsp.config("yamlls", {
                 filetypes = { "yaml", "yaml.gitlab", "yaml.helm-values" },
@@ -94,6 +68,25 @@ return {
         end,
     },
 
+    {
+        "linux-cultist/venv-selector.nvim",
+        dependencies = {
+            "neovim/nvim-lspconfig",
+            { "nvim-telescope/telescope.nvim", dependencies = { "nvim-lua/plenary.nvim" } },
+            -- "ibhagwan/fzf-lua", "folke/snacks.nvim", "echasnovski/mini.pick"
+        },
+        lazy = false,
+        ft = "python",
+        keys = {
+            { "<leader>cv", "<cmd>VenvSelect<cr>", desc = "Select VirtualEnv", ft = "python" }, --
+        },
+        opts = {
+            options = {
+                notify_user_on_venv_activation = true,
+            },
+        },
+    },
+
     { "mason-org/mason.nvim", opts = {} },
 
     {
@@ -104,11 +97,6 @@ return {
             ensure_installed = {
                 "lua_ls",
                 "pyright",
-                "ruff",
-                "docker_language_server",
-                "jinja_lsp",
-                "bashls",
-                "jsonls",
                 "yamlls",
                 "html",
                 "cssls",

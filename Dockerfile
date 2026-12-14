@@ -1,10 +1,12 @@
 FROM ubuntu:24.04
 
 ENV DEBIAN_FRONTEND=noninteractive
+ENV UV_INSTALL_DIR="/usr/local/bin"
+ENV UV_NO_MODIFY_PATH=1 
 
 # Install base system dependencies
 RUN apt-get update && apt-get install -y \
-    git curl wget tar gzip unzip ca-certificates \
+    git curl wget tar gzip unzip ca-certificates sudo \
     ripgrep fd-find build-essential python3-venv jq \
     && ln -s $(command -v fdfind) /usr/local/bin/fd \
     && rm -rf /var/lib/apt/lists/*
@@ -29,6 +31,9 @@ RUN curl -fsSLo /tmp/node.tar.xz https://nodejs.org/dist/v26.15.0/node-v26.15.0-
     && ln -s /opt/nodebin/bin/npm /usr/local/bin/npm \
     && ln -s /opt/nodebin/bin/npx /usr/local/bin/npx \
     && rm /tmp/node.tar.xz
+
+# Install uv
+RUN curl -LsSf https://astral.sh/uv/install.sh | sh
 
 # Setup global Neovim environment directory using XDG specs
 ENV HOME=/nvim-env
